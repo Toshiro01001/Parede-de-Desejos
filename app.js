@@ -75,7 +75,7 @@ function esquecerChave() {
 function renderAbas() {
   $abas.innerHTML = "";
   for (const p of PERSONAGENS) {
-    const li = document.createElement("li");
+    const li = document.createElement("div");
     li.className = "aba" + (p.id === estado.ativo ? " ativa" : "");
     li.dataset.id = p.id;
     li.tabIndex = 0;

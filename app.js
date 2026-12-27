@@ -189,7 +189,7 @@ function inscrever(texto, selo) {
 }
 
 /* ---------- oferecer o desejo ---------- */
-async function oferecer() {
+async function oferecer(peloTeclado = false) {
   const desejo = $desejo.value.trim();
   limparAviso();
 
@@ -261,6 +261,10 @@ async function oferecer() {
     $oferecer.disabled = false;
     $oferecer.classList.remove("pensando");
     $oferecer.textContent = "Oferecer à Parede";
+    // o botão desativado perde o foco; quem usa teclado volta para ele
+    if (peloTeclado && (!document.activeElement || document.activeElement === document.body)) {
+      $oferecer.focus();
+    }
   }
 }
 
@@ -268,7 +272,8 @@ async function oferecer() {
 $desejo.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === "Enter") oferecer();
 });
-$oferecer.addEventListener("click", oferecer);
+// detail 0: o clique veio do teclado (Enter ou espaço), não de mouse ou toque
+$oferecer.addEventListener("click", (e) => oferecer(e.detail === 0));
 
 /* ---------- início ---------- */
 renderAbas();
